@@ -28,6 +28,7 @@ go version -m "$out/dagu" | grep -F "vcs.revision=$(git rev-parse HEAD)"
 sh scripts/notices/generate.sh dagu "$out/dagu" "$out/ui-notices" "$out/THIRD-PARTY-NOTICES.txt"
 cp LICENSE "$out/"
 cd "$out"
-COPYFILE_DISABLE=1 tar -czf dagu-darwin-arm64.tar.gz dagu LICENSE THIRD-PARTY-NOTICES.txt
+COPYFILE_DISABLE=1 /usr/bin/tar --uid 0 --gid 0 --uname root --gname wheel \
+  -czf dagu-darwin-arm64.tar.gz dagu LICENSE THIRD-PARTY-NOTICES.txt
 shasum -a 256 dagu-darwin-arm64.tar.gz dagu | tee checksums.txt
 echo "$out"
